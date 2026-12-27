@@ -9,16 +9,7 @@
     <p class="reservation-lead">Choose your dates. Find your room. Make time for the wild.</p>
     <ol class="reservation-steps"><li aria-current="step">1 · Choose rooms</li><li>2 · Your details</li><li>3 · Confirmation</li></ol>
     @include('booking.errors')
-    <form class="reservation-search" method="GET" action="{{ route('booking.search') }}">
-        <input type="hidden" name="property" value="makara">
-        <label>Property<select aria-label="Property"><option>Dolphin Beach Resort</option></select></label>
-        <label>Check-in<input type="date" name="arrival" min="{{ now('Asia/Colombo')->toDateString() }}" value="{{ old('arrival', $search['arrival'] ?? '') }}" required></label>
-        <label>Check-out<input type="date" name="departure" min="{{ now('Asia/Colombo')->toDateString() }}" value="{{ old('departure', $search['departure'] ?? '') }}" required></label>
-        <label>Nationality<select name="nationality" required>@foreach(['Sri Lankan', 'International'] as $nationality)<option @selected(old('nationality', $search['nationality'] ?? 'Sri Lankan') === $nationality)>{{ $nationality }}</option>@endforeach</select></label>
-        <label>Adults<input type="number" name="adults" min="1" max="50" value="{{ old('adults', $search['adults'] ?? 2) }}" required></label>
-        <label>Children<input type="number" name="children" min="0" max="20" value="{{ old('children', $search['children'] ?? 0) }}" required></label>
-        <button class="button gold" type="submit">Check availability</button>
-    </form>
+    @include('booking.search-form')
     @if($rooms !== null)
         <div class="reservation-results-heading"><div><span class="eyebrow">YOUR STAY</span><h2>Rooms for {{ $nights }} {{ Str::plural('night', $nights) }}</h2><p>{{ $search['arrival'] }} to {{ $search['departure'] }} · {{ $search['adults'] }} adults · {{ $search['children'] }} children</p></div><span class="reservation-pill">{{ $rooms->sum('available') }} rooms available</span></div>
         <form method="POST" action="{{ route('booking.checkout') }}" data-room-selection data-nights="{{ $nights }}" data-guests="{{ $search['adults'] + $search['children'] }}">

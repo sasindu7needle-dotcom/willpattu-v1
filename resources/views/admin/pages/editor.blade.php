@@ -105,6 +105,9 @@
                             @else
                                 <label>{{ $textFieldLabel ?? 'Description' }}<textarea name="text" rows="3" maxlength="1500" required>{{ $item->text }}</textarea></label>
                             @endif
+                            @isset($categoryOptions)
+                                <label>Category<select name="category" required>@foreach ($categoryOptions as $value => $label)<option value="{{ $value }}" @selected(($item->category ?? 'dolphin-beach') === $value)>{{ $label }}</option>@endforeach</select></label>
+                            @endisset
                             <label>Photograph
                                 <select name="image" required data-image-select data-image-target="item-preview-{{ $item->id }}" data-image-prefix="{{ asset('images/Makara_resorts_alankuda_beach_excursion_wilpattu_') }}" data-image-suffix=".jpg">
                                     @foreach ($imageOptions as $image)<option value="{{ $image }}" @selected($item->image === $image)>Wilpattu photograph {{ $image }}</option>@endforeach
@@ -141,6 +144,9 @@
             @else
                 <label>{{ $textFieldLabel ?? 'Description' }}<textarea name="text" rows="4" maxlength="1500" placeholder="Describe this {{ strtolower($sectionName) }}..." required>{{ old('text') }}</textarea></label>
             @endif
+            @isset($categoryOptions)
+                <label>Category<select name="category" required>@foreach ($categoryOptions as $value => $label)<option value="{{ $value }}" @selected(old('category') === $value)>{{ $label }}</option>@endforeach</select></label>
+            @endisset
             <label>Photograph<select name="image" required>@foreach ($imageOptions as $image)<option value="{{ $image }}" @selected((int) old('image', 13) === $image)>Wilpattu photograph {{ $image }}</option>@endforeach</select></label>
             <div class="form-actions"><button class="admin-button compact" type="submit">Add {{ $sectionName }} <span>+</span></button></div>
         </form>

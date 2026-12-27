@@ -447,3 +447,8 @@ if (wildlifeJourney) {
     }
     configureJourney();
 }
+
+const whatsappRedirect = document.querySelector('[data-whatsapp-redirect]');
+if (whatsappRedirect) {
+    window.location.assign(whatsappRedirect.href);
+}

@@ -28,6 +28,7 @@ class SaveExperienceContentItemRequest extends FormRequest
             'meta' => ['required', 'string', 'max:160'],
             'text' => ['required', 'string', 'max:1500'],
             'image' => ['required', 'integer', Rule::in(config('park.content_images'))],
+            'category' => ['required', 'string', Rule::in(array_keys(config('park.experience_categories')))],
         ];
     }
 }

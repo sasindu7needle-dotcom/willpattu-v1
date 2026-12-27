@@ -17,6 +17,7 @@ class ExperiencePageController extends Controller
         return view('admin.pages.editor', [
             'pageContent' => $pageContent->load('items'),
             'imageOptions' => config('park.content_images'),
+            'categoryOptions' => config('park.experience_categories'),
             'pageName' => 'Experiences',
             'publicSlug' => 'experiences',
             'routePrefix' => 'admin.pages.experiences',

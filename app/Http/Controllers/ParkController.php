@@ -61,6 +61,7 @@ class ParkController extends Controller
                     'meta' => $item->meta,
                     'text' => $item->text,
                     'image' => $item->image,
+                    'category' => $item->category,
                 ])->all(),
             ];
         }
@@ -86,7 +87,33 @@ class ParkController extends Controller
         $data['updated_at'] = now();
         DB::table('enquiries')->insert($data);
 
-        return to_route('page', ['slug' => 'contact'])->with('success', 'Your enquiry has been received. Reference: '.$data['reference'].'. Your booking is subject to confirmation.');
+        return to_route('page', ['slug' => 'contact'])
+            ->with('success', 'Your enquiry has been received. Reference: '.$data['reference'].'. Your booking is subject to confirmation.')
+            ->with('whatsapp_url', $this->whatsappUrl($data));
+    }
+
+    /**
+     * Build a WhatsApp chat link to the resort with the enquiry already typed out.
+     *
+     * @param  array<string, mixed>  $enquiry
+     */
+    private function whatsappUrl(array $enquiry): ?string
+    {
+        $number = preg_replace('/\D/', '', (string) config('park.whatsapp'));
+
+        if ($number === '') {
+            return null;
+        }
+
+        $message = implode("\n", [
+            'Hello Dolphin Beach Resort, I have an enquiry about Wilpattu.',
+            'Name: '.$enquiry['name'],
+            'Reference: '.$enquiry['reference'],
+            '',
+            Str::limit($enquiry['message'], 1500),
+        ]);
+
+        return 'https://wa.me/'.$number.'?text='.rawurlencode($message);
     }
 
     public function subscribe(SubscribeNewsletterRequest $request): RedirectResponse

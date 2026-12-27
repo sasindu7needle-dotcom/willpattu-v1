@@ -68,12 +68,45 @@ class ParkWebsiteTest extends TestCase
         $this->assertDatabaseCount('enquiries', 0);
     }
 
+    public function test_contact_page_offers_online_booking(): void
+    {
+        $this->get('/contact')->assertOk()
+            ->assertSee('action="'.route('booking.search').'"', false)
+            ->assertSee('name="arrival"', false)
+            ->assertSee('name="departure"', false);
+    }
+
+    public function test_enquiry_is_handed_over_to_whatsapp(): void
+    {
+        config(['park.whatsapp' => '+94 77 000 0000']);
+
+        $this->post('/contact', $this->enquiry())->assertRedirect('/contact');
+
+        $reference = DB::table('enquiries')->value('reference');
+        $url = session('whatsapp_url');
+        $this->assertStringStartsWith('https://wa.me/94770000000?text=', $url);
+        $message = rawurldecode($url);
+        $this->assertStringContainsString($reference, $message);
+        $this->assertStringContainsString('Please send a quotation for a private safari.', $message);
+        $this->assertStringNotContainsString('traveller@example.com', $message);
+
+        $this->get('/contact')->assertSee('data-whatsapp-redirect', false);
+    }
+
+    public function test_enquiry_without_a_whatsapp_number_is_still_saved(): void
+    {
+        config(['park.whatsapp' => null]);
+
+        $this->post('/contact', $this->enquiry())->assertRedirect('/contact')->assertSessionHas('success');
+
+        $this->assertNull(session('whatsapp_url'));
+        $this->assertDatabaseCount('enquiries', 1);
+    }
+
     public function test_contact_form_accepts_an_enquiry_without_booking_details(): void
     {
         $this->get('/contact')->assertOk()
             ->assertDontSee('name="category"', false)
-            ->assertDontSee('name="arrival"', false)
-            ->assertDontSee('name="departure"', false)
             ->assertDontSee('name="travellers"', false)
             ->assertDontSee('name="interest"', false);
 

@@ -155,82 +155,102 @@ return json_decode(<<<'CONTENT'
             "image": 13,
             "items": [
                 {
-                    "title": "Yoga",
-                    "text": "Make time to breathe and move with group or private yoga sessions.",
-                    "meta": "Activity",
-                    "image": 13
-                },
-                {
                     "title": "Wilpattu National Park",
                     "text": "Explore Wilpattu's forests and lakes, watching for wildlife along the way.",
                     "meta": "Excursion",
-                    "image": 13
+                    "image": 13,
+                    "category": "wilpattu"
+                },
+                {
+                    "title": "Photography",
+                    "text": "Practise patient observation and capture the changing light from approved viewing areas in the park.",
+                    "meta": "Guided options",
+                    "image": 9,
+                    "category": "wilpattu"
+                },
+                {
+                    "title": "Yoga",
+                    "text": "Make time to breathe and move with group or private yoga sessions.",
+                    "meta": "Activity",
+                    "image": 13,
+                    "category": "wilpattu"
                 },
                 {
                     "title": "Snorkelling & Scuba Diving",
                     "text": "Explore coral reefs and discover Kalpitiya's underwater life on snorkelling and diving outings.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Pelagic Birds",
                     "text": "Boat trips to meet the seabirds of Kalpitiya's open ocean.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Nature Walk to See the Loris",
                     "text": "A quiet night walk in search of the slender loris.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Massage Therapy Treatment",
                     "text": "Slow down with a relaxing massage therapy treatment.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Lagoon & Mangrove Boat Safari",
                     "text": "Discover Kalpitiya's lagoon by boat, passing fishing villages and looking out for wildlife.",
                     "meta": "Excursion",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Kitesurfing",
                     "text": "Experience kitesurfing across Kalpitiya's warm, open waters.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Kayaking & Stand-Up Paddleboarding",
                     "text": "Discover another view of Kalpitiya by kayak or stand-up paddleboard.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Kalpitiya Dutch Fort",
                     "text": "Explore a 17th-century Dutch fort by the lagoon.",
                     "meta": "Excursion",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Jet Skiing",
                     "text": "Enjoy adrenaline-filled rides across Kalpitiya's open waters.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Dolphin & Whale Watching",
                     "text": "Set out in search of dolphins and whales off Kalpitiya's coast.",
                     "meta": "Excursion",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 },
                 {
                     "title": "Cycling",
                     "text": "Cycle through local villages and discover Kalpitiya's heritage at your own pace.",
                     "meta": "Activity",
-                    "image": 13
+                    "image": 13,
+                    "category": "dolphin-beach"
                 }
             ]
         },

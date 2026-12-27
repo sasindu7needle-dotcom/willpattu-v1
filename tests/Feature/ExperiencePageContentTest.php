@@ -59,6 +59,7 @@ class ExperiencePageContentTest extends TestCase
             'meta' => 'Guided · By arrangement',
             'text' => 'Take a gentle guided walk as the landscape settles into evening.',
             'image' => 12,
+            'category' => 'wilpattu',
         ])->assertRedirect('/admin/pages/experiences')->assertSessionHas('status');
 
         $item = PageContentItem::query()->where('title', 'Sunset nature walk')->firstOrFail();
@@ -69,12 +70,14 @@ class ExperiencePageContentTest extends TestCase
             'meta' => 'Private guide · Evening',
             'text' => 'An updated guided walk through the landscape in the soft evening light.',
             'image' => 14,
+            'category' => 'dolphin-beach',
         ])->assertRedirect('/admin/pages/experiences')->assertSessionHas('status');
 
         $this->assertDatabaseHas('page_content_items', [
             'id' => $item->id,
             'title' => 'Twilight nature walk',
             'image' => 14,
+            'category' => 'dolphin-beach',
         ]);
         $this->get('/experiences')->assertSee('Twilight nature walk')->assertDontSee('Sunset nature walk');
 
@@ -96,7 +99,8 @@ class ExperiencePageContentTest extends TestCase
             'meta' => 'Test content',
             'text' => 'This experience should not be saved.',
             'image' => 4,
-        ])->assertSessionHasErrors('image');
+            'category' => 'unknown',
+        ])->assertSessionHasErrors(['image', 'category']);
 
         $this->assertDatabaseMissing('page_content_items', ['title' => 'Invalid experience image']);
     }

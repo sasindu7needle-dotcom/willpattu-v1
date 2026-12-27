@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['title', 'meta', 'text', 'image', 'position'])]
+#[Fillable(['title', 'meta', 'text', 'image', 'category', 'position'])]
 class PageContentItem extends Model
 {
     /** @use HasFactory<PageContentItemFactory> */

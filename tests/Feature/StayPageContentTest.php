@@ -39,7 +39,7 @@ class StayPageContentTest extends TestCase
 
         $this->get('/experiences')
             ->assertOk()
-            ->assertSeeInOrder(['Yoga', 'Wilpattu National Park', 'Kitesurfing', 'Kalpitiya Dutch Fort', 'Dolphin &amp; Whale Watching', 'Cycling'], false)
+            ->assertSeeInOrder(['Experiences at Wilpattu', 'Wilpattu National Park', 'Photography', 'Yoga', 'Experiences at Dolphin Beach', 'Kitesurfing', 'Kalpitiya Dutch Fort', 'Dolphin &amp; Whale Watching', 'Cycling'], false)
             ->assertSee('page-experiences-wilpattu.webp')
             ->assertSee('page-experiences-cycling.webp')
             ->assertDontSee('Culture &amp; heritage', false);
