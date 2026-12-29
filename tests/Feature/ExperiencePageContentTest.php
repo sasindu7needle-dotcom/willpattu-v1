@@ -105,6 +105,23 @@ class ExperiencePageContentTest extends TestCase
         $this->assertDatabaseMissing('page_content_items', ['title' => 'Invalid experience image']);
     }
 
+    public function test_every_experience_card_shows_extra_photos_that_exist(): void
+    {
+        $this->seed();
+
+        $html = $this->get('/experiences')->assertOk()->getContent();
+
+        $this->assertSame(14, substr_count($html, 'class="experience-photos"'));
+
+        preg_match_all('#images/page-experiences-[a-z-]+-\d\.webp#', $html, $photos);
+
+        $this->assertCount(40, array_unique($photos[0]));
+
+        foreach ($photos[0] as $photo) {
+            $this->assertFileExists(public_path($photo));
+        }
+    }
+
     private function administrator(): User
     {
         return User::query()->where('username', 'admin')->firstOrFail();
